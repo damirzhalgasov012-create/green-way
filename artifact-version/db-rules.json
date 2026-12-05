@@ -1,0 +1,13 @@
+{
+  "db": {
+    "rules": [
+      {"path": "tx", "read": "view", "write": "admin"},
+      {"path": "rewards", "read": "view", "write": "admin"},
+      {"path": "students", "read": "view", "write": "admin"},
+      {"path": "students/{self}", "write": "interact"},
+      {"path": "profiles", "read": "view", "write": "admin"},
+      {"path": "profiles/{self}", "write": "interact"}
+    ]
+  },
+  "user": {}
+}

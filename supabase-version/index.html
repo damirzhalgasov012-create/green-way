@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Green Way</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Green Way: deep forest brand, mint surfaces; admin = sidebar + dense tables, student = phone-first cards and bottom bar */
+:root{--bg:#f3f7f4;--surface:#ffffff;--surface2:#ecf3ee;--ink:#12261c;--mut:#5a6e63;--line:#dbe6df;--brand:#157347;--brand-d:#0c4a2d;--brand-l:#e2f2e9;--on-brand:#fff;--hero1:#0c4a2d;--hero2:#1a8f58;--ok:#15803d;--okbg:#dcf3e4;--warn:#92580a;--warnbg:#fdf0d5;--bad:#b42318;--badbg:#fde4e1;--idle:#5a6e63;--idlebg:#e6ece8;--pl:#2563eb;--pa:#16a34a;--me:#ea580c;--sh:0 1px 2px rgba(12,74,45,.06),0 10px 28px -14px rgba(12,74,45,.22);--font:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color-scheme:light;box-sizing:border-box}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d1511;--surface:#15211a;--surface2:#1b2b22;--ink:#e6f1ea;--mut:#93a99c;--line:#25372d;--brand:#3fcf8e;--brand-d:#0e3d29;--brand-l:#17342a;--on-brand:#06210f;--hero1:#0e3d29;--hero2:#177a4d;--ok:#4ade80;--okbg:#133524;--warn:#f5b84b;--warnbg:#3a2b0d;--bad:#ff8a80;--badbg:#3d1815;--idle:#93a99c;--idlebg:#1f2d25;--pl:#6ea3ff;--pa:#4ade80;--me:#ff9a5c;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d1511;--surface:#15211a;--surface2:#1b2b22;--ink:#e6f1ea;--mut:#93a99c;--line:#25372d;--brand:#3fcf8e;--brand-d:#0e3d29;--brand-l:#17342a;--on-brand:#06210f;--hero1:#0e3d29;--hero2:#177a4d;--ok:#4ade80;--okbg:#133524;--warn:#f5b84b;--warnbg:#3a2b0d;--bad:#ff8a80;--badbg:#3d1815;--idle:#93a99c;--idlebg:#1f2d25;--pl:#6ea3ff;--pa:#4ade80;--me:#ff9a5c;--sh:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.6);color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:70px;-webkit-text-size-adjust:100%}
+body{margin:0;font:15px/1.5 var(--font);background:var(--bg);color:var(--ink);font-variant-numeric:tabular-nums;padding-top:env(safe-area-inset-top,0px)}
+h1,h2,h3{margin:0;line-height:1.2;text-wrap:balance}h2{font-size:18px}h3{font-size:15px;margin:18px 0 8px}
+.ic{flex:none;vertical-align:-4px}
+.mu{color:var(--mut);font-size:13px}.ok{color:var(--ok);font-weight:700}
+button,select,input{font:inherit;color:var(--ink)}
+input,select{width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:12px;padding:11px 13px;min-height:46px;transition:border-color .15s,box-shadow .15s}
+input:focus,select:focus,button:focus-visible,summary:focus-visible,label.btn:focus-within{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 28%,transparent)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:14px;background:var(--surface2);color:var(--ink);font-weight:700;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s,opacity .2s;text-align:center}
+.btn.primary{background:linear-gradient(135deg,var(--brand),var(--hero2));color:var(--on-brand);box-shadow:0 6px 16px -8px var(--brand)}
+.btn.lg{min-height:56px;width:100%;font-size:16px}.btn.sm{min-height:36px;padding:0 12px;font-size:13px;border-radius:10px}
+.btn.ghost{background:transparent;border:1.5px solid var(--line)}.btn.danger{background:var(--badbg);color:var(--bad)}
+.btn:disabled{opacity:.5;cursor:not-allowed}.btn:active:not(:disabled){transform:scale(.98)}
+@media(hover:hover){.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(12,74,45,.5)}.item:hover,.rc:hover{border-color:color-mix(in srgb,var(--brand) 45%,var(--line))}}
+.icb{width:44px;height:44px;border:0;border-radius:50%;background:var(--surface2);display:grid;place-items:center;cursor:pointer}
+header.top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 16px;background:color-mix(in srgb,var(--surface) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:20}
+.brand{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:800;color:var(--brand-d)}@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .brand{color:var(--brand)}}:root[data-theme="dark"] .brand{color:var(--brand)}
+.mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,var(--hero1),var(--hero2));display:grid;place-items:center;color:#fff}
+.tools{display:flex;align-items:center;gap:8px}
+.seg{display:flex;background:var(--surface2);border-radius:11px;padding:3px}.seg button{border:0;background:none;padding:6px 9px;border-radius:8px;font-weight:700;font-size:12px;cursor:pointer;color:var(--mut);transition:background .2s,color .2s}.seg button.on{background:var(--surface);color:var(--brand);box-shadow:var(--sh)}
+.live{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--mut)}.live i{width:8px;height:8px;border-radius:50%;background:var(--warn);display:block}.live.ok i{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent)}.live.bad i{background:var(--bad)}
+@media(max-width:560px){.live span{display:none}}
+main{padding:20px 16px;max-width:1320px;margin:auto}main.s{max-width:480px;padding-bottom:6px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.grid>.card{margin:0}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}.row>*{flex:1;min-width:0}
+label.f{display:block;font-size:12px;font-weight:700;color:var(--mut);margin:0 0 5px}
+.chip{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px}.chip.pl{color:var(--pl)}.chip.pa{color:var(--pa)}.chip.me{color:var(--me)}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}.pill i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
+.pill.completed{background:var(--okbg);color:var(--ok)}.pill.pending{background:var(--warnbg);color:var(--warn)}.pill.pending i{animation:blink 1.4s infinite}.pill.expired,.pill.rejected{background:var(--idlebg);color:var(--idle)}
+.shell{display:grid;grid-template-columns:230px 1fr;gap:22px;align-items:start}
+.side{position:sticky;top:76px;display:flex;flex-direction:column;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;box-shadow:var(--sh)}
+.side button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:11px 12px;border-radius:12px;font-weight:700;color:var(--mut);cursor:pointer;text-align:left;transition:background .2s,color .2s}
+.side button:hover{background:var(--surface2)}.side button.on{background:var(--brand-l);color:var(--brand)}
+.content h1{font-size:24px;margin-bottom:14px}
+@media(max-width:900px){.shell{grid-template-columns:1fr}.side{position:static;flex-direction:row;overflow-x:auto}.side button{white-space:nowrap}}
+.stat{display:flex;align-items:center;gap:14px}.stat .si{width:46px;height:46px;border-radius:14px;background:var(--brand-l);color:var(--brand);display:grid;place-items:center}.stat .sl{color:var(--mut);font-size:13px}.stat .sn{font-size:26px;font-weight:800}
+.tw{overflow-x:auto;padding:0}table{border-collapse:collapse;width:100%}th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--mut);background:var(--surface2)}td,th{padding:11px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}tbody tr:hover td{background:color-mix(in srgb,var(--brand-l) 55%,transparent)}
+.bar{height:10px;border-radius:6px;background:linear-gradient(90deg,var(--brand),var(--hero2));min-width:3px;transition:width .5s}
+.qrcard{text-align:center}.qrcard svg{width:min(280px,100%);height:auto;background:#fff;padding:10px;border-radius:16px;border:1px solid var(--line)}
+.code{font:800 26px/1.2 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.14em;margin:8px 0}
+.prog{height:6px;border-radius:4px;background:var(--surface2);overflow:hidden;margin:8px auto;max-width:280px}.prog i{display:block;height:100%;background:var(--brand);transition:width 1s linear}
+.herocard{background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff;border-radius:22px;padding:20px;margin-bottom:12px;box-shadow:0 14px 30px -16px var(--hero1);position:relative;overflow:hidden}
+.herocard::after{content:"";position:absolute;right:-40px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}.hc-hi{font-weight:800;font-size:17px}.hc-cls{opacity:.8;font-size:13px}.hc-l{opacity:.8;font-size:13px}.hc-n{font-size:40px;font-weight:800;line-height:1.1}.hc-n small{font-size:15px;opacity:.8;margin-left:6px}
+.avatar{width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-weight:800;font-size:17px}
+.scancta{display:flex;align-items:center;gap:14px;width:100%;border-radius:18px;padding:14px 16px;margin-bottom:12px;background:var(--surface);color:var(--ink);box-shadow:var(--sh);border:1px solid var(--line);cursor:pointer;text-align:left;min-height:68px;transition:transform .15s}
+.scancta:active{transform:scale(.99)}.scancta .sc-ic{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--brand),var(--hero2));color:var(--on-brand);display:grid;place-items:center}.scancta small{display:block;color:var(--mut);font-size:12px;font-weight:500}.scancta b{display:block}.scancta>span:nth-child(2){flex:1}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}.tile{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--sh)}.tile .big{font-size:24px;font-weight:800}
+.catrow{display:flex;align-items:center;justify-content:space-between;padding:6px 0}
+.item{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:8px;transition:border-color .2s}.item .ib{width:40px;height:40px;border-radius:12px;background:var(--surface2);display:grid;place-items:center}.item .im{flex:1;min-width:0}.item .am{font-weight:800}.item.rej{opacity:.55}.item.rej .am{text-decoration:line-through}
+.reward{display:flex;gap:14px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px;box-shadow:var(--sh)}.reward .em{width:58px;height:58px;border-radius:16px;background:var(--brand-l);display:grid;place-items:center;font-size:30px}.reward .rm{flex:1;min-width:0}.reward b{display:block}
+.tabs-s{position:fixed;bottom:0;left:0;right:0;display:flex;justify-content:space-around;align-items:flex-end;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px));z-index:15}
+.tabs-s button{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 2px;font-size:11px;font-weight:700;color:var(--mut);cursor:pointer;min-height:52px;position:relative;transition:color .2s}
+.tabs-s button.on{color:var(--brand)}.tabs-s button.on::before{content:"";position:absolute;top:-7px;width:28px;height:3px;border-radius:3px;background:var(--brand);animation:grow .25s}
+.tabs-s .fab{margin-top:-24px;color:var(--ink)}.tabs-s .fab>span:first-child{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--brand),var(--hero2));color:var(--on-brand);display:grid;place-items:center;box-shadow:0 10px 20px -8px var(--brand);transition:transform .2s}.tabs-s .fab.on>span:first-child{transform:scale(1.06)}.tabs-s .fab.on::before{display:none}
+.sp{height:96px}
+.scanhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.vwrap{position:relative;border-radius:20px;overflow:hidden;background:#000;aspect-ratio:3/4;max-height:56vh;width:100%}.vwrap video{width:100%;height:100%;object-fit:cover;display:block}
+.frame{position:absolute;inset:14% 14%;pointer-events:none}.frame i{position:absolute;width:34px;height:34px;border:4px solid #fff;border-radius:6px;animation:pulse 1.8s infinite}
+.frame i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}.frame i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}.frame i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}.frame i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.frame .line{position:absolute;left:4%;right:4%;height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,#7dffb4,transparent);box-shadow:0 0 12px #7dffb4;animation:scanline 2.2s ease-in-out infinite}
+.note{color:var(--mut);font-size:13px;margin:8px 0}.note.bad{color:var(--bad)}
+details.man{margin-top:12px}details.man summary{cursor:pointer;font-weight:700;color:var(--mut);padding:8px 0}
+#modal{position:fixed;inset:0;z-index:40;display:none}#modal.open{display:block}
+#modal .mb{position:absolute;inset:0;background:rgba(6,20,13,.5);animation:fade .2s both}
+#modal .sheet{position:absolute;left:0;right:0;bottom:0;max-width:480px;margin:auto;background:var(--surface);border-radius:24px 24px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom,0px));animation:sheet .28s cubic-bezier(.2,.8,.2,1) both;box-shadow:0 -12px 40px -12px rgba(0,0,0,.4)}
+#modal.out .mb{animation:fadeout .18s both}#modal.out .sheet{animation:sheetout .18s both}
+@media(min-width:700px){#modal .sheet{bottom:auto;top:50%;border-radius:24px;animation:pop .24s both;transform:translateY(-50%)}#modal.out .sheet{animation:popout .18s both}}
+.sheet h2{margin-bottom:6px}.sheet .big{font-size:34px;font-weight:800;color:var(--brand)}.sheet .acts{display:grid;gap:10px;margin-top:16px}
+.okmark{width:64px;height:64px;border-radius:50%;background:var(--okbg);display:grid;place-items:center;color:var(--ok);margin:0 auto 10px}.okmark path{stroke-dasharray:30;stroke-dashoffset:30;animation:draw .5s .15s forwards}
+#toast{position:fixed;left:0;right:0;top:calc(66px + env(safe-area-inset-top,0px));z-index:60;display:flex;justify-content:center;pointer-events:none;padding:0 16px}
+.toast{background:var(--ink);color:var(--bg);padding:12px 16px;border-radius:14px;font-weight:700;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);animation:drop .25s both;max-width:440px;display:flex;gap:10px;align-items:center}.toast.err{background:var(--bad);color:#fff}
+.hero{text-align:center;padding:30px 8px 4px}.hero .mark{width:64px;height:64px;border-radius:20px;margin:0 auto 14px}.hero h2{font-size:30px;color:var(--brand)}
+.roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;max-width:780px;margin:22px auto}
+.rc{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:26px 22px;text-align:center;box-shadow:var(--sh);transition:transform .2s,border-color .2s}.rc .icx{width:72px;height:72px;border-radius:22px;background:var(--brand-l);color:var(--brand);display:grid;place-items:center;margin:0 auto 12px}.rc h3{font-size:20px;margin:6px 0}.rc p{margin:0 0 16px}
+@media(hover:hover){.rc:hover{transform:translateY(-3px)}}
+.spin{width:30px;height:30px;border-radius:50%;border:3px solid var(--line);border-top-color:var(--brand);animation:spin .8s linear infinite;margin:40px auto}
+.profile-pick{display:flex;align-items:center;gap:12px;width:100%;border:1px solid var(--line);background:var(--surface);border-radius:16px;padding:12px;margin-bottom:8px;cursor:pointer;text-align:left;min-height:64px;box-shadow:var(--sh)}.profile-pick .avatar{background:var(--brand-l);color:var(--brand)}.profile-pick>span:nth-child(2){flex:1}
+.kv{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}.kv:last-of-type{border:0}.kv>span:first-child{color:var(--mut)}
+.pane-in{animation:rise .3s both}.stag>*{animation:rise .38s both}.stag>*:nth-child(2){animation-delay:.04s}.stag>*:nth-child(3){animation-delay:.08s}.stag>*:nth-child(4){animation-delay:.12s}.stag>*:nth-child(5){animation-delay:.16s}.stag>*:nth-child(6){animation-delay:.2s}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}@keyframes fade{from{opacity:0}to{opacity:1}}@keyframes fadeout{to{opacity:0}}
+@keyframes sheet{from{transform:translateY(100%)}to{transform:none}}@keyframes sheetout{to{transform:translateY(100%)}}
+@keyframes pop{from{opacity:0;transform:translateY(-46%) scale(.97)}to{opacity:1;transform:translateY(-50%)}}@keyframes popout{to{opacity:0;transform:translateY(-46%) scale(.97)}}
+@keyframes drop{from{opacity:0;transform:translateY(-10px)}to{opacity:1;transform:none}}@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes scanline{0%,100%{top:6%}50%{top:90%}}@keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}@keyframes blink{50%{opacity:.25}}@keyframes grow{from{width:6px}to{width:28px}}@keyframes draw{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.okmark path{stroke-dashoffset:0}}
+</style></head><body>
+<header class="top"><div class="brand"><span class="mark" id="lmark"></span><span>Green Way</span></div><div class="tools"><span class="live" id="net"><i></i><span></span></span><div class="seg" id="lg" role="group"><button data-l="ru">RU</button><button data-l="kk">ҚАЗ</button><button data-l="en">EN</button></div><button class="btn ghost sm" id="sw" hidden></button></div></header>
+<div id="app"><main><div class="spin"></div></main></div><div id="modal"></div><div id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+/* ===== НАСТРОЙКА: вставьте данные вашего проекта Supabase (Project Settings → API) ===== */
+const SB_URL="https://YOUR-PROJECT.supabase.co";
+const SB_KEY="YOUR-ANON-KEY";   // публичный anon-ключ; service_role сюда НЕЛЬЗЯ
+/* ============================================================================== */
+const L={
+ru:{reg:"Регистрация ученика",name:"Имя и фамилия",cls:"Класс (напр. 10C)",join:"Создать профиль",hi:"Привет",bal:"Баланс EcoPoints",scan:"Сканировать QR",store:"Магазин",hist:"История",imp:"Мой вклад",home:"Главная",g:"г",w:"Вес (г)",gen:"Создать QR-код",pend:"Ожидает",done:"Завершено",exp:"Просрочено",conf:"Подтвердить",red:"Обменять",no:"Недостаточно баллов",bad:"QR-код недействителен",used:"QR-код уже использован",old:"Срок QR-кода истёк",okp:"Баллы начислены!",okr:"Награда получена!",code:"Код операции",chk:"Проверить",plastic:"Пластик",paper:"Бумага и картон",metal:"Металл",st:"Учеников",tw:"Собрано отходов",ta:"Начислено EcoPoints",tt:"Операций",dash:"Обзор",cr:"Новая операция",ops:"Операции",stu:"Ученики",an:"Аналитика",rk:"Рейтинг классов",pur:"Покупки",all:"Все",srch:"Поиск по имени",cnt:"Операций",wt:"Вес",days:"Последние 7 дней",none:"Пока пусто",st_:"Статус",dt:"Дата",ca:"Категория",ban:"Демо: награды и скидки не согласованы со школой",nodb:"Откройте страницу в claude.ai под своим аккаунтом (нужна общая база данных)",r_sticker:"Наклейка с логотипом",r_pen:"Ручка Green Way",r_notebook:"Блокнот из переработанной бумаги",r_juice:"Сок (демо)",r_pastry:"Выпечка (демо)",r_tote:"Шопер с логотипом",c_merch:"Мерч",c_stat:"Канцелярия",c_cant:"Столовая",
+tag:"Цифровая система раздельного сбора отходов в школе",choose:"Выберите, как войти",rAdm:"Администратор",rAdmD:"Управляйте операциями по сбору и экосистемой Green Way.",rAdmB:"Продолжить как администратор",rStu:"Ученик",rStuD:"Следите за EcoPoints, сканируйте QR-коды и обменивайте награды.",rStuB:"Продолжить как ученик",swr:"Сменить роль",adm403:"Для режима администратора нужны права редактирования этой страницы. Откройте её с аккаунтом владельца.",loading:"Загрузка данных…",netslow:"Нет связи с базой данных. Данные могут быть неактуальны.",pts:"Мои EcoPoints",earned:"Заработано",spent:"Потрачено",prof:"Профиль",acct:"Аккаунт claude.ai",regd:"Дата регистрации",lng:"Язык",tot:"Всего переработано",recent:"Последняя активность",rw:"Награды",active:"Активна",off:"Скрыта",price:"Цена",add:"Добавить награду",rname:"Название",emoji:"Эмодзи",forS:"Ученик (необязательно)",anyS:"Любой ученик",other:"Этот QR предназначен другому ученику",aim:"Наведите камеру на QR-код",left:"Осталось",rej:"Отклонено",conf2:"Подтвердить обмен",cancel:"Отмена",tomain:"На главную",badform:"Введите имя и класс, например 10C",qrcode:"Код операции",badw:"Вес: целое число от 1 до 100000 г",badp:"Цена: целое число от 100 до 1000000",saved:"Сохранено",newtx:"Операция создана",
+scanT:"Сканирование QR",scanSub:"Наведите камеру на QR-код на экране администратора",openCam:"Открыть камеру",upQR:"Загрузить QR из галереи",closeScan:"Закрыть сканер",closeCam:"Остановить камеру",frameHint:"Совместите QR-код с рамкой",camOpening:"Запуск камеры…",camDenied:"Доступ к камере запрещён. Разрешите камеру в настройках браузера или загрузите изображение.",camNone:"Камера не найдена. Загрузите изображение с QR-кодом.",camUnavail:"Камера недоступна в этом окне. Загрузите изображение или отсканируйте QR штатной камерой телефона.",noqr:"QR-код на изображении не найден",manual:"Ввести код вручную",confT:"Подтвердите операцию",amt:"Начислится",
+logout:"Выйти",switchS:"Сменить ученика",chooseP:"Выберите профиль",newStu:"Новый ученик",pinOpt:"PIN-код (необязательно, 4 цифры)",pinAsk:"Введите PIN-код",pinBad:"Неверный PIN-код",pinFmt:"PIN должен состоять из 4 цифр",pinSet:"PIN установлен",acctInfo:"Аккаунт",profId:"ID профиля",sessNote:"Выход завершает сеанс только на этом устройстве. Профиль, баллы и история сохраняются. PIN защищает профиль от случайного входа в классе, но не заменяет аккаунт claude.ai.",live:"Онлайн",conn:"Подключение",offl:"Нет связи",noProf:"Профилей на этом аккаунте пока нет",back:"Назад",after:"Баланс после",enter:"Войти",qrLink:"QR содержит ссылку: его можно навести и штатной камерой телефона",lock:"защищён PIN",ago:"Операций нет"},
+kk:{reg:"Оқушыны тіркеу",name:"Аты-жөні",cls:"Сынып (мыс. 10C)",join:"Профиль жасау",hi:"Сәлем",bal:"EcoPoints балансы",scan:"QR сканерлеу",store:"Дүкен",hist:"Тарих",imp:"Менің үлесім",home:"Басты бет",g:"г",w:"Салмағы (г)",gen:"QR-код жасау",pend:"Күтуде",done:"Аяқталды",exp:"Мерзімі өтті",conf:"Растау",red:"Алмастыру",no:"Ұпай жеткіліксіз",bad:"QR-код жарамсыз",used:"QR-код қолданылған",old:"QR-код мерзімі өтті",okp:"Ұпай қосылды!",okr:"Сыйлық алынды!",code:"Операция коды",chk:"Тексеру",plastic:"Пластик",paper:"Қағаз және картон",metal:"Металл",st:"Оқушылар",tw:"Жиналған қалдық",ta:"Берілген EcoPoints",tt:"Операциялар",dash:"Шолу",cr:"Жаңа операция",ops:"Операциялар",stu:"Оқушылар",an:"Талдау",rk:"Сыныптар рейтингі",pur:"Сатып алулар",all:"Барлығы",srch:"Аты бойынша іздеу",cnt:"Операция",wt:"Салмақ",days:"Соңғы 7 күн",none:"Әзірше бос",st_:"Күйі",dt:"Күні",ca:"Санат",ban:"Демо: сыйлықтар мектеппен келісілмеген",nodb:"Бетті claude.ai-да өз аккаунтыңызбен ашыңыз",r_sticker:"Логотипті жапсырма",r_pen:"Green Way қаламы",r_notebook:"Қайта өңделген қағаз дәптер",r_juice:"Шырын (демо)",r_pastry:"Тоқаш (демо)",r_tote:"Логотипті сөмке",c_merch:"Мерч",c_stat:"Кеңсе тауарлары",c_cant:"Асхана",
+tag:"Мектептегі қалдықты бөлек жинаудың цифрлық жүйесі",choose:"Кіру әдісін таңдаңыз",rAdm:"Әкімші",rAdmD:"Қабылдау операцияларын және Green Way жүйесін басқарыңыз.",rAdmB:"Әкімші ретінде жалғастыру",rStu:"Оқушы",rStuD:"EcoPoints қадағалаңыз, QR-кодтарды сканерлеңіз және сыйлықтарға айырбастаңыз.",rStuB:"Оқушы ретінде жалғастыру",swr:"Рөлді ауыстыру",adm403:"Әкімші режимі үшін осы беттің өңдеу құқығы қажет. Иесінің аккаунтымен ашыңыз.",loading:"Деректер жүктелуде…",netslow:"Дерекқорға қосылу жоқ. Деректер ескірген болуы мүмкін.",pts:"Менің EcoPoints",earned:"Жиналды",spent:"Жұмсалды",prof:"Профиль",acct:"claude.ai аккаунты",regd:"Тіркелген күні",lng:"Тіл",tot:"Барлығы өңделді",recent:"Соңғы әрекеттер",rw:"Сыйлықтар",active:"Белсенді",off:"Жасырын",price:"Бағасы",add:"Сыйлық қосу",rname:"Атауы",emoji:"Эмодзи",forS:"Оқушы (міндетті емес)",anyS:"Кез келген оқушы",other:"Бұл QR басқа оқушыға арналған",aim:"Камераны QR-кодқа бағыттаңыз",left:"Қалды",rej:"Қабылданбады",conf2:"Айырбасты растау",cancel:"Болдырмау",tomain:"Басты бетке",badform:"Аты-жөні мен сыныпты енгізіңіз, мыс. 10C",qrcode:"Операция коды",badw:"Салмақ: 1-ден 100000 г-ға дейін бүтін сан",badp:"Баға: 100-ден 1000000-ға дейін бүтін сан",saved:"Сақталды",newtx:"Операция жасалды",
+scanT:"QR сканерлеу",scanSub:"Камераны әкімші экранындағы QR-кодқа бағыттаңыз",openCam:"Камераны ашу",upQR:"Галереядан QR жүктеу",closeScan:"Сканерді жабу",closeCam:"Камераны тоқтату",frameHint:"QR-кодты жақтауға сәйкестендіріңіз",camOpening:"Камера іске қосылуда…",camDenied:"Камераға рұқсат жоқ. Браузер баптауларында рұқсат беріңіз немесе суретті жүктеңіз.",camNone:"Камера табылмады. QR-коды бар суретті жүктеңіз.",camUnavail:"Бұл терезеде камера қолжетімсіз. Суретті жүктеңіз немесе QR-ды телефонның стандартты камерасымен сканерлеңіз.",noqr:"Суретте QR-код табылмады",manual:"Кодты қолмен енгізу",confT:"Операцияны растаңыз",amt:"Есептеледі",
+logout:"Шығу",switchS:"Оқушыны ауыстыру",chooseP:"Профильді таңдаңыз",newStu:"Жаңа оқушы",pinOpt:"PIN-код (міндетті емес, 4 сан)",pinAsk:"PIN-кодты енгізіңіз",pinBad:"PIN-код қате",pinFmt:"PIN 4 саннан тұруы керек",pinSet:"PIN орнатылған",acctInfo:"Аккаунт",profId:"Профиль ID",sessNote:"Шығу сеансты тек осы құрылғыда аяқтайды. Профиль, ұпайлар және тарих сақталады. PIN профильді сыныпта кездейсоқ кіруден қорғайды, бірақ claude.ai аккаунтын алмастырмайды.",live:"Онлайн",conn:"Қосылу",offl:"Байланыс жоқ",noProf:"Бұл аккаунтта профильдер әзірше жоқ",back:"Артқа",after:"Кейінгі баланс",enter:"Кіру",qrLink:"QR сілтемені қамтиды: оны телефонның стандартты камерасымен де сканерлеуге болады",lock:"PIN қорғалған",ago:"Операциялар жоқ"},
+en:{reg:"Student registration",name:"Full name",cls:"Class (e.g. 10C)",join:"Create profile",hi:"Hello",bal:"EcoPoints balance",scan:"Scan QR",store:"Store",hist:"History",imp:"My impact",home:"Home",g:"g",w:"Weight (g)",gen:"Generate QR Code",pend:"Pending",done:"Completed",exp:"Expired",conf:"Confirm",red:"Redeem",no:"Not enough points",bad:"Invalid QR code",used:"QR code already used",old:"QR code expired",okp:"Points added!",okr:"Reward redeemed!",code:"Transaction code",chk:"Check",plastic:"Plastic",paper:"Paper and cardboard",metal:"Metal",st:"Students",tw:"Waste collected",ta:"EcoPoints awarded",tt:"Transactions",dash:"Dashboard",cr:"Create Transaction",ops:"Transactions",stu:"Students",an:"Analytics",rk:"Class Ranking",pur:"Purchases",all:"All",srch:"Search by name",cnt:"Transactions",wt:"Weight",days:"Last 7 days",none:"Nothing yet",st_:"Status",dt:"Date",ca:"Category",ban:"Demo: rewards are not agreed with the school",nodb:"Open this page in claude.ai signed in (shared database required)",r_sticker:"Logo sticker",r_pen:"Green Way pen",r_notebook:"Recycled paper notebook",r_juice:"Juice (demo)",r_pastry:"Pastry (demo)",r_tote:"Logo tote bag",c_merch:"Merch",c_stat:"Stationery",c_cant:"Canteen",
+tag:"Digital waste-sorting system for schools",choose:"Choose how you want to enter",rAdm:"Administrator",rAdmD:"Manage recycling operations and the Green Way ecosystem.",rAdmB:"Continue as Administrator",rStu:"Student",rStuD:"Track your EcoPoints, scan QR codes and redeem rewards.",rStuB:"Continue as Student",swr:"Switch role",adm403:"Administrator mode needs edit rights on this page. Open it with the owner's account.",loading:"Loading data…",netslow:"Can't reach the database. Data may be out of date.",pts:"My EcoPoints",earned:"Earned",spent:"Spent",prof:"Profile",acct:"claude.ai account",regd:"Registered",lng:"Language",tot:"Total recycled",recent:"Recent activity",rw:"Rewards",active:"Active",off:"Hidden",price:"Price",add:"Add reward",rname:"Name",emoji:"Emoji",forS:"Student (optional)",anyS:"Any student",other:"This QR is assigned to another student",aim:"Point the camera at the QR code",left:"Left",rej:"Rejected",conf2:"Confirm exchange",cancel:"Cancel",tomain:"Back to dashboard",badform:"Enter your name and class, e.g. 10C",qrcode:"Transaction code",badw:"Weight: whole number from 1 to 100000 g",badp:"Price: whole number from 100 to 1000000",saved:"Saved",newtx:"Transaction created",
+scanT:"Scan QR",scanSub:"Point the camera at the QR code on the administrator's screen",openCam:"Open Camera",upQR:"Upload QR Image",closeScan:"Close scanner",closeCam:"Stop camera",frameHint:"Align the QR code inside the frame",camOpening:"Starting camera…",camDenied:"Camera access was denied. Allow the camera in your browser settings or upload an image.",camNone:"No camera found. Upload an image with the QR code.",camUnavail:"The camera is unavailable in this window. Upload an image or scan the QR with your phone's regular camera app.",noqr:"No QR code found in the image",manual:"Enter code manually",confT:"Confirm the transaction",amt:"You will earn",
+logout:"Log Out",switchS:"Switch student",chooseP:"Choose a profile",newStu:"New student",pinOpt:"PIN (optional, 4 digits)",pinAsk:"Enter PIN",pinBad:"Wrong PIN",pinFmt:"PIN must be 4 digits",pinSet:"PIN set",acctInfo:"Account",profId:"Profile ID",sessNote:"Logging out ends the session on this device only. The profile, points and history are kept. The PIN prevents accidental sign-ins in class but does not replace the claude.ai account.",live:"Online",conn:"Connecting",offl:"Offline",noProf:"This account has no profiles yet",back:"Back",after:"Balance after",enter:"Enter",qrLink:"The QR contains a link, so a phone's regular camera app can scan it too",lock:"PIN protected",ago:"No transactions"}};
+const IC={home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/>',wallet:'<path d="M3 7h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M3 7l12-3v3"/><circle cx="17" cy="14" r="1.2"/>',scan:'<path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><path d="M8 12h8"/>',gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8c-1-3-5-4-5-1.5S10 8 12 8zm0 0c1-3 5-4 5-1.5S14 8 12 8z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',camera:'<path d="M4 8h3l2-3h6l2 3h3a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1z"/><circle cx="12" cy="13.5" r="3.5"/>',image:'<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/>',x:'<path d="M6 6l12 12M18 6L6 18"/>',logout:'<path d="M9 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h4"/><path d="M16 8l4 4-4 4M20 12H9"/>',swap:'<path d="M7 7h12l-3-3M17 17H5l3 3"/>',check:'<path d="M5 12l5 5 9-10"/>',leaf:'<path d="M5 19c0-8 5-14 15-14 0 10-6 15-14 15"/><path d="M5 19c3-5 6-8 10-10"/>',monitor:'<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',grid:'<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',plus:'<path d="M12 5v14M5 12h14"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.5 3-5.5 6.5-5.5S15.5 16.5 15.5 20"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c2 .6 3.5 2.2 3.5 5.2"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H4v1a4 4 0 0 0 4 4M16 6h4v1a4 4 0 0 1-4 4M12 13v4M8 20h8"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',bag:'<path d="M5 8h14l-1 12H6zM9 8a3 3 0 0 1 6 0"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',bottle:'<path d="M10 3h4v3l2 3v11a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V9l2-3z"/><path d="M8 13h8"/>',file:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/>',can:'<path d="M7 5h10v14a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M7 8h10M7 16h10"/>',chev:'<path d="M9 6l6 6-6 6"/>'};
+const I=(n,s=20)=>`<svg class="ic" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]||""}</svg>`;
+Object.assign(L.ru,{email:"Email",pass:"Пароль",login:"Войти",signup:"Регистрация",schoolCode:"Школьный код (если требуется)",haveAcc:"Уже есть аккаунт? Войти",noAcc:"Нет аккаунта? Зарегистрироваться",badCreds:"Неверный email или пароль",passMin:"Пароль: минимум 6 символов",badEmail:"Введите корректный email",confirmEmail:"Аккаунт создан. Подтвердите email по ссылке из письма и войдите.",badCode:"Не удалось зарегистрироваться: проверьте школьный код и данные",setupT:"Нужна настройка",setupP:"Подключите Supabase: вставьте адрес проекта и публичный ключ в начале index.html (см. README).",wrongRole:"У этого аккаунта нет прав администратора",tryAgain:"Попробовать снова",camBusy:"Камера занята другим приложением. Закройте его и попробуйте снова.",needHttps:"Для камеры нужно защищённое соединение (HTTPS). Откройте приложение по https:// ссылке.",noprof:"Профиль не найден. Выйдите и зарегистрируйтесь заново.",hold:"QR не распознан. Держите телефон ровно и ближе к экрану.",netErr:"Ошибка сети. Повторите попытку.",sessNote:"Выход завершает сеанс только на этом устройстве. Аккаунт, баллы и история сохраняются в общей базе."});
+Object.assign(L.kk,{email:"Email",pass:"Құпиясөз",login:"Кіру",signup:"Тіркелу",schoolCode:"Мектеп коды (қажет болса)",haveAcc:"Аккаунт бар ма? Кіру",noAcc:"Аккаунт жоқ па? Тіркелу",badCreds:"Email немесе құпиясөз қате",passMin:"Құпиясөз: кемінде 6 таңба",badEmail:"Дұрыс email енгізіңіз",confirmEmail:"Аккаунт жасалды. Email-ды хаттағы сілтеме арқылы растап, кіріңіз.",badCode:"Тіркелу мүмкін болмады: мектеп коды мен деректерді тексеріңіз",setupT:"Баптау қажет",setupP:"Supabase қосыңыз: жоба мекенжайы мен ашық кілтті index.html басына қойыңыз (README қараңыз).",wrongRole:"Бұл аккаунтта әкімші құқығы жоқ",tryAgain:"Қайталап көру",camBusy:"Камераны басқа қолданба пайдаланып жатыр. Оны жауып, қайта көріңіз.",needHttps:"Камера үшін қауіпсіз байланыс (HTTPS) қажет. Қолданбаны https:// сілтемесімен ашыңыз.",noprof:"Профиль табылмады. Шығып, қайта тіркеліңіз.",hold:"QR танылмады. Телефонды тегіс ұстап, экранға жақындатыңыз.",netErr:"Желі қатесі. Қайталап көріңіз.",sessNote:"Шығу сеансты тек осы құрылғыда аяқтайды. Аккаунт, ұпайлар және тарих ортақ дерекқорда сақталады."});
+Object.assign(L.en,{email:"Email",pass:"Password",login:"Log In",signup:"Sign Up",schoolCode:"School code (if required)",haveAcc:"Have an account? Log in",noAcc:"No account? Sign up",badCreds:"Wrong email or password",passMin:"Password: at least 6 characters",badEmail:"Enter a valid email",confirmEmail:"Account created. Confirm your email via the link we sent, then log in.",badCode:"Could not sign up: check the school code and your details",setupT:"Setup needed",setupP:"Connect Supabase: paste the project URL and public key at the top of index.html (see README).",wrongRole:"This account has no administrator rights",tryAgain:"Try Again",camBusy:"The camera is in use by another app. Close it and try again.",needHttps:"The camera needs a secure (HTTPS) connection. Open the app via an https:// link.",noprof:"Profile not found. Log out and sign up again.",hold:"QR not detected. Hold the phone steady and closer to the screen.",netErr:"Network error. Please try again.",sessNote:"Logging out ends the session on this device only. Your account, points and history stay in the shared database."});
+const CATS={plastic:["bottle","pl"],paper:["file","pa"],metal:["can","me"]};
+const TTL=600000;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return null}},lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+let lang=lsGet("gwl")||(["ru","kk","en"].includes((navigator.language||"").slice(0,2))?navigator.language.slice(0,2):"ru");
+const t=k=>(L[lang]&&L[lang][k])||L.en[k]||k;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=n=>Number(n).toLocaleString("ru-RU");
+const $=id=>document.getElementById(id);
+const reduced=()=>{try{return matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){return true}};
+const CONFIGURED=!/YOUR-PROJECT|YOUR-ANON/.test(SB_URL+SB_KEY);
+let sb,session=null,prof=null,role=null,tab=null,viewKind=null,stream=null,scanTok=null,busyC=false,busyB=false,cur=null,deepCode=null,firstPaint=false,netBad=false,ready=false,authMode="login",rt=null,rtT=0,poll=0;
+const counts={};let D={tx:[],pu:[],pr:{},rw:[]};
+let filt={q:"",s:"",c:"",k:""};
+function toast(m,bad){const e=$("toast");e.innerHTML='<div class="toast '+(bad?"err":"")+'">'+I(bad?"x":"check",18)+esc(m)+"</div>";clearTimeout(toast._t);toast._t=setTimeout(()=>e.innerHTML="",3600)}
+const me=()=>prof&&session?(D.pr[prof.id]||{sid:prof.id,name:prof.name,cls:prof.cls,at:Date.parse(prof.created_at)}):null;
+const dstr=ts=>new Date(ts).toLocaleString(lang=="en"?"en-GB":"ru-RU",{dateStyle:"short",timeStyle:"short"});
+const cat=c=>`<span class="chip ${CATS[c][1]}">${I(CATS[c][0],16)}${t(c)}</span>`;
+const pill=s=>`<span class="pill ${s}"><i></i>${t(s==="completed"?"done":s==="expired"?"exp":s==="rejected"?"rej":"pend")}</span>`;
+function qrSvg(s){const q=qrcode(0,"M");q.addData(s);q.make();return q.createSvgTag(4)}
+function extractCode(s){s=String(s||"").trim();const m=s.match(/#tx-([A-Za-z0-9]{4,12})\s*$/i)||s.match(/^tx-([A-Za-z0-9]{4,12})$/i);if(m)return m[1].toUpperCase();return/^[A-Za-z0-9]{4,12}$/.test(s)?s.toUpperCase():null}
+function runCounts(root){(root||document).querySelectorAll("[data-cnt]").forEach(el=>{const to=+el.dataset.cnt,k=el.dataset.k,from=counts[k];counts[k]=to;el.textContent=fmt(to);if(from===undefined||from===to||reduced())return;const t0=performance.now(),d=650;const f=n=>{const p=Math.min(1,(n-t0)/d),e=1-Math.pow(1-p,3);if(!el.isConnected)return;el.textContent=fmt(Math.round(from+(to-from)*e));if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}
+function showModal(h){const m=$("modal");clearTimeout(showModal._t);m.className="open";m.innerHTML=`<div class="mb" data-x></div><div class="sheet" role="dialog" aria-modal="true">${h}</div>`;m.querySelector("[data-x]").onclick=()=>{if(!busyC&&!busyB)closeModal()};runCounts(m)}
+function closeModal(now){const m=$("modal");if(!m.classList.contains("open"))return;if(now||reduced()){m.className="";m.innerHTML="";return}m.classList.add("out");showModal._t=setTimeout(()=>{m.className="";m.innerHTML=""},190)}
+
+/* ---------- данные из Supabase (RLS отдаёт ученику только его строки) ---------- */
+async function loadAll(){
+  const [rw,pu,tx,pr]=await Promise.all([sb.from("rewards").select("*"),sb.from("purchases").select("*"),sb.from("transactions").select("*"),sb.from("profiles").select("id,name,cls,lang,role,created_at")]);
+  for(const r of [rw,pu,tx,pr])if(r.error)throw r.error;
+  D.rw=rw.data;
+  D.pu=pu.data.map(p=>({id:p.id,uid:p.student_id,rid:p.reward_id,price:p.price,at:Date.parse(p.created_at)}));
+  D.tx=tx.data.map(x=>({id:x.code,cat:x.cat,g:x.grams,pts:x.points,at:Date.parse(x.created_at),exp:Date.parse(x.expires_at),for:x.for_student,student:x.claimed_by,cat_at:x.claimed_at?Date.parse(x.claimed_at):null}));
+  D.pr={};pr.data.forEach(p=>D.pr[p.id]={sid:p.id,name:p.name,cls:p.cls,lang:p.lang,role:p.role,at:Date.parse(p.created_at)});
+}
+const students=()=>Object.values(D.pr).filter(p=>p.role!=="admin");
+function txList(){const n=Date.now();return D.tx.map(x=>({...x,state:x.student?"completed":(n>x.exp?"expired":"pending")}))}
+function catalog(){return D.rw.map(r=>({id:r.id,e:r.emoji||"🎁",c:r.cat,p:r.price,active:r.active,custom:r.custom,name:r.custom?(r.name||r.id):t("r_"+r.id)})).sort((a,b)=>a.p-b.p)}
+function ledger(u,list){
+  list=list||txList();const ev=[];
+  for(const x of list)if(x.state==="completed"&&x.student===u)ev.push({at:x.cat_at,k:"earn",x,ok:true});
+  for(const p of D.pu)if(p.uid===u)ev.push({at:p.at,k:"spend",p,ok:true});
+  ev.sort((a,b)=>a.at-b.at);let earned=0,spent=0;
+  for(const e of ev){if(e.k==="earn")earned+=e.x.pts;else spent+=e.p.price}
+  return{bal:earned-spent,earned,spent,ev};
+}
+function subscribe(){
+  if(rt)return;rt=sb.channel("gw");
+  ["transactions","purchases","profiles","rewards"].forEach(tb=>rt.on("postgres_changes",{event:"*",schema:"public",table:tb},()=>{clearTimeout(rtT);rtT=setTimeout(refresh,250)}));
+  rt.subscribe(s=>{if(s==="SUBSCRIBED")netBad=false;else if(s==="CHANNEL_ERROR"||s==="TIMED_OUT")netBad=true;netUpdate()});
+  clearInterval(poll);poll=setInterval(refresh,15000);
+}
+async function refresh(){if(!session)return;try{await loadAll();netBad=false}catch(e){netBad=true}schedulePaint()}
+
+/* ---------- сеанс ---------- */
+function stopCam(){scanTok=null;if(stream){stream.getTracks().forEach(x=>{try{x.stop()}catch(e){}});stream=null}const v=$("vd");if(v){try{v.srcObject=null}catch(e){}}const w=$("camwrap");if(w)w.hidden=true;const o=$("oc");if(o)o.hidden=false}
+function resetSession(){stopCam();closeModal(true);cur=null;busyC=false;busyB=false;deepCode=null;for(const k in counts)delete counts[k]}
+async function logout(){
+  resetSession();clearInterval(poll);clearTimeout(rtT);
+  if(rt){try{sb.removeChannel(rt)}catch(e){}rt=null}
+  try{await sb.auth.signOut({scope:"local"})}catch(e){}   // только это устройство
+  session=null;prof=null;role=null;tab=null;D={tx:[],pu:[],pr:{},rw:[]};authMode="login";route();
+}
+async function boot(){
+  try{
+    const {data}=await sb.auth.getSession();session=data.session;
+    if(session){
+      const {data:p}=await sb.from("profiles").select("*").eq("id",session.user.id).maybeSingle();prof=p||null;
+      if(prof){
+        if(role==="admin"&&prof.role!=="admin"){await sb.auth.signOut({scope:"local"});session=null;prof=null;toast(t("wrongRole"),1)}
+        else{if(["ru","kk","en"].includes(prof.lang)&&prof.lang!==lang){lang=prof.lang;lsSet("gwl",lang)}await loadAll();subscribe();tab=prof.role==="admin"?"dash":"home"}
+      }
+    }
+  }catch(e){netBad=true;toast(t("netErr"),1)}
+  ready=true;route();
+}
+function wantKind(){
+  if(!CONFIGURED)return"setup";
+  if(!ready)return"loading";
+  if(session&&!prof)return"noprof";
+  if(session&&prof)return prof.role==="admin"?"admin":"student";
+  return role?"auth":"select";
+}
+function syncChrome(){
+  document.documentElement.lang=lang;
+  document.querySelectorAll("#lg [data-l]").forEach(b=>b.classList.toggle("on",b.dataset.l===lang));
+  $("sw").hidden=!(role||session);$("sw").textContent=t(session?"logout":"swr");netUpdate();
+}
+function netUpdate(){const n=$("net");const ok=ready&&!netBad;n.className="live "+(netBad?"bad":ok?"ok":"");n.lastChild.textContent=t(netBad?"offl":ok?"live":"conn")}
+function route(){
+  stopCam();closeModal(true);clearInterval(route._i);
+  viewKind=wantKind();syncChrome();const a=$("app");
+  if(viewKind==="setup")a.innerHTML=`<main class="s"><div class="card"><h2>${t("setupT")}</h2><p class="mu">${t("setupP")}</p></div></main>`;
+  else if(viewKind==="loading")a.innerHTML=`<main class="s"><div class="spin"></div><p class="mu" style="text-align:center">${t("loading")}</p></main>`;
+  else if(viewKind==="noprof")a.innerHTML=`<main class="s"><div class="card"><p>${t("noprof")}</p><button class="btn primary lg" id="lo2">${t("logout")}</button></div></main>`,$("lo2").onclick=logout;
+  else if(viewKind==="select"){
+    a.innerHTML=`<main><div class="hero"><span class="mark">${I("leaf",34)}</span><h2>Green Way</h2><p class="mu">${t("tag")}</p><p><b>${t("choose")}</b></p></div><div class="roles stag">
+<div class="rc"><span class="icx">${I("monitor",36)}</span><h3>${t("rAdm")}</h3><p class="mu">${t("rAdmD")}</p><button class="btn primary lg" id="ra">${t("rAdmB")}</button></div>
+<div class="rc"><span class="icx">${I("phone",36)}</span><h3>${t("rStu")}</h3><p class="mu">${t("rStuD")}</p><button class="btn primary lg" id="rs">${t("rStuB")}</button></div></div></main>`;
+    $("ra").onclick=()=>{role="admin";authMode="login";route()};$("rs").onclick=()=>{role="student";route()};
+  }else if(viewKind==="auth")buildAuth();
+  else if(viewKind==="admin")buildAdmin();
+  else buildStudent();
+}
+function buildAuth(){
+  const reg=role==="student"&&authMode==="register";
+  $("app").innerHTML=`<main class="s"><div class="card pane-in"><h2>${t(role==="admin"?"rAdm":reg?"reg":"rStu")}</h2><p class="mu" style="margin-top:6px">${t(reg?"signup":"login")}</p>
+${reg?`<div class="row"><div><label class="f" for="nm">${t("name")}</label><input id="nm" maxlength="60" autocomplete="name"></div></div><div class="row"><div><label class="f" for="cl">${t("cls")}</label><input id="cl" maxlength="3" autocomplete="off"></div></div>`:""}
+<div class="row"><div><label class="f" for="em">${t("email")}</label><input id="em" type="email" autocomplete="username" inputmode="email"></div></div>
+<div class="row"><div><label class="f" for="pw">${t("pass")}</label><input id="pw" type="password" autocomplete="${reg?"new-password":"current-password"}"></div></div>
+${reg?`<div class="row"><div><label class="f" for="sc">${t("schoolCode")}</label><input id="sc" autocomplete="off"></div></div>`:""}
+<button class="btn primary lg" id="go">${t(reg?"join":"login")}</button>
+${role==="student"?`<button class="btn ghost lg" id="tg" style="margin-top:10px">${t(reg?"haveAcc":"noAcc")}</button>`:""}</div></main>`;
+  if($("tg"))$("tg").onclick=()=>{authMode=reg?"login":"register";route()};
+  $("go").onclick=()=>submitAuth(reg);
+  $("pw").onkeydown=e=>{if(e.key==="Enter")submitAuth(reg)};
+}
+async function submitAuth(reg){
+  const em=$("em").value.trim(),pw=$("pw").value,btn=$("go");
+  if(!/^\S+@\S+\.\S+$/.test(em))return toast(t("badEmail"),1);
+  if(pw.length<6)return toast(t("passMin"),1);
+  let meta;
+  if(reg){const n=$("nm").value.trim(),c=$("cl").value.trim().toUpperCase();if(n.length<3||!/^\d{1,2}[A-ZА-Я]$/.test(c))return toast(t("badform"),1);meta={name:n,cls:c,lang,code:$("sc").value.trim()}}
+  btn.disabled=true;
+  try{
+    if(reg){const {data,error}=await sb.auth.signUp({email:em,password:pw,options:{data:meta}});
+      if(error){toast(/database error|school/i.test(error.message)?t("badCode"):error.message,1);btn.disabled=false;return}
+      if(!data.session){toast(t("confirmEmail"));authMode="login";route();return}}
+    else{const {error}=await sb.auth.signInWithPassword({email:em,password:pw});
+      if(error){toast(t("badCreds"),1);btn.disabled=false;return}}
+    ready=false;route();await boot();
+  }catch(e){toast(t("netErr"),1);btn.disabled=false}
+}
+let pt=0;function schedulePaint(){if(pt)return;pt=setTimeout(()=>{pt=0;paint()},30)}
+function paint(){if(wantKind()!==viewKind)return route();netUpdate();if(viewKind==="admin")paintAdmin();else if(viewKind==="student")paintStudent()}
+async function setLang(l){lang=l;lsSet("gwl",l);if(sb&&session){try{await sb.rpc("set_lang",{p_lang:l})}catch(e){}}route()}
+function pane(){const p=$("pane");p.classList.remove("pane-in");void p.offsetWidth;p.classList.add("pane-in");firstPaint=true}
+
+/* ---------- АДМИН ---------- */
+const ATABS=[["dash","grid"],["cr","plus"],["ops","list"],["stu","users"],["an","chart"],["rk","trophy"],["rw","tag"],["pur","bag"]];
+function buildAdmin(){
+  $("app").innerHTML=`<main><div class="shell"><aside class="side">${ATABS.map(([k,i])=>`<button data-t="${k}">${I(i,20)}<span>${t(k)}</span></button>`).join("")}</aside><section class="content"><h1 id="ttl"></h1><div id="pane"></div></section></div></main>`;
+  document.querySelectorAll(".side [data-t]").forEach(b=>b.onclick=()=>openA(b.dataset.t));
+  openA(ATABS.some(a=>a[0]===tab)?tab:"dash");route._i=setInterval(tick,1000);
+}
+function openA(k){
+  tab=k;document.querySelectorAll(".side [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===k));
+  $("ttl").textContent=t(k);const p=$("pane");let h='<div id="dyn"></div>';
+  if(k==="cr")h=`<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr))"><div class="card"><h2 style="margin-bottom:12px">${t("cr")}</h2><div class="row"><div><label class="f" for="ct">${t("ca")}</label><select id="ct">${Object.keys(CATS).map(c=>`<option value="${c}">${t(c)}</option>`).join("")}</select></div></div><div class="row"><div><label class="f" for="wg">${t("w")}</label><input id="wg" type="number" min="1" max="100000" step="1"></div></div><div class="row"><div><label class="f" for="fr">${t("forS")}</label><select id="fr"></select></div></div><p>EcoPoints: <b id="pv" style="font-size:22px;color:var(--brand)">0</b></p><button class="btn primary lg" id="mk">${I("scan",20)} ${t("gen")}</button></div><div id="dyn"></div></div>`;
+  if(k==="ops")h=`<div class="row"><input id="fq" placeholder="${t("srch")}" aria-label="${t("srch")}"><select id="fs" aria-label="${t("st_")}"><option value="">${t("st_")}: ${t("all")}</option><option value="completed">${t("done")}</option><option value="pending">${t("pend")}</option><option value="expired">${t("exp")}</option></select><select id="fc" aria-label="${t("ca")}"><option value="">${t("ca")}: ${t("all")}</option>${Object.keys(CATS).map(c=>`<option value="${c}">${t(c)}</option>`).join("")}</select><select id="fk" aria-label="${t("cls")}"></select></div><div id="dyn"></div>`;
+  if(k==="rw")h=`<div class="card"><h2 style="margin-bottom:10px">${t("add")}</h2><div class="row"><input id="re" placeholder="${t("emoji")}" maxlength="4" style="max-width:90px;flex:none" aria-label="${t("emoji")}"><input id="rn" placeholder="${t("rname")}" maxlength="40" aria-label="${t("rname")}"></div><div class="row"><select id="rc" aria-label="${t("ca")}"><option value="merch">${t("c_merch")}</option><option value="stat">${t("c_stat")}</option><option value="cant">${t("c_cant")}</option></select><input id="rp" type="number" min="100" max="1000000" step="100" placeholder="${t("price")}" aria-label="${t("price")}"></div><button class="btn primary" id="ra2">${I("plus",18)} ${t("add")}</button></div><p class="mu">${t("ban")}</p><div id="dyn"></div>`;
+  p.innerHTML=h;
+  if(k==="cr"){$("wg").oninput=()=>$("pv").textContent=fmt(Math.max(0,Math.floor(+$("wg").value||0))*100);$("mk").onclick=mkTx}
+  if(k==="ops"){$("fq").value=filt.q;$("fs").value=filt.s;$("fc").value=filt.c;$("fq").oninput=e=>{filt.q=e.target.value;paintAdmin()};[["fs","s"],["fc","c"],["fk","k"]].forEach(([i,key])=>$(i).onchange=e=>{filt[key]=e.target.value;paintAdmin()})}
+  if(k==="rw")$("ra2").onclick=addReward;
+  pane();paintAdmin();
+}
+function fillSel(id,items,first){const el=$(id);if(!el)return;const key=JSON.stringify(items)+first;if(el._k===key)return;el._k=key;const prev=el.value;el.innerHTML=(first?`<option value="">${esc(first)}</option>`:"")+items.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join("");if([...el.options].some(o=>o.value===prev))el.value=prev}
+const stat=(i,l,v)=>`<div class="card stat"><span class="si">${I(i,22)}</span><div><div class="sl">${l}</div><div class="sn">${v}</div></div></div>`;
+function paintAdmin(){
+  const d=$("dyn");if(!d)return;const L1=txList();const done=L1.filter(x=>x.state==="completed");const ST=students();let h="";
+  if(tab==="dash")h=`<div class="grid">${stat("users",t("st"),ST.length)}${stat("leaf",t("tw"),fmt(done.reduce((a,x)=>a+x.g,0))+" "+t("g"))}${stat("wallet",t("ta"),fmt(done.reduce((a,x)=>a+x.pts,0)))}${stat("list",t("tt"),L1.length)}</div>`;
+  if(tab==="cr"){fillSel("fr",ST.map(s=>[s.sid,s.name+" · "+s.cls]),t("anyS"));const x=cur&&L1.find(y=>y.id===cur);
+    if(x){const s=x.student&&D.pr[x.student];h=`<div class="card qrcard"><div>${qrSvg(location.origin+location.pathname+"#tx-"+x.id)}</div><div class="code">${esc(x.id)}</div><p>${cat(x.cat)} · ${fmt(x.g)} ${t("g")} · <b>+${fmt(x.pts)}</b></p><p>${pill(x.state)}${x.state==="pending"?` <span class="mu">${t("left")} <b id="cdn">${left(x)}</b></span>`:""}${s?` <span class="mu">· ${esc(s.name)} · ${esc(s.cls)}</span>`:""}</p>${x.state==="pending"?`<div class="prog"><i id="cdb" style="width:${pctLeft(x)}%"></i></div>`:""}<p class="note">${t("qrLink")}</p></div>`}}
+  if(tab==="ops"){fillSel("fk",[...new Set(ST.map(s=>s.cls))].sort().map(c=>[c,c]),t("cls")+": "+t("all"));const q=filt.q.toLowerCase();
+    const rows=L1.filter(x=>{const s=D.pr[x.student]||{};return(!q||(s.name||"").toLowerCase().includes(q))&&(!filt.s||x.state===filt.s)&&(!filt.c||x.cat===filt.c)&&(!filt.k||s.cls===filt.k)}).sort((a,b)=>b.at-a.at);
+    h=rows.length?`<div class="card tw"><table><thead><tr><th>ID<th>${t("name")}<th>${t("cls")}<th>${t("ca")}<th>${t("wt")}<th>EcoPoints<th>${t("dt")}<th>${t("st_")}</tr></thead><tbody>${rows.map(x=>{const s=D.pr[x.student]||{};return`<tr><td><b>${esc(x.id)}</b><td>${esc(s.name||"—")}<td>${esc(s.cls||"")}<td>${cat(x.cat)}<td>${fmt(x.g)} ${t("g")}<td>${fmt(x.pts)}<td>${dstr(x.at)}<td>${pill(x.state)}</tr>`}).join("")}</tbody></table></div>`:`<p class="mu">${t("none")}</p>`}
+  if(tab==="stu")h=ST.length?`<div class="card tw"><table><thead><tr><th>${t("name")}<th>${t("cls")}<th>EcoPoints<th>${t("wt")}<th>${t("cnt")}</tr></thead><tbody>${ST.map(s=>{const m=done.filter(x=>x.student===s.sid);return`<tr><td><b>${esc(s.name)}</b><td>${esc(s.cls)}<td>${fmt(ledger(s.sid,L1).bal)}<td>${fmt(m.reduce((a,x)=>a+x.g,0))} ${t("g")}<td>${m.length}</tr>`}).join("")}</tbody></table></div>`:`<p class="mu">${t("none")}</p>`;
+  if(tab==="an"){const s={plastic:0,paper:0,metal:0};done.forEach(x=>s[x.cat]+=x.g);const mx=Math.max(1,...Object.values(s));
+    h=`<div class="card"><h2 style="margin-bottom:10px">${t("an")}</h2>${Object.keys(s).map(k=>`<p>${cat(k)}: <b>${fmt(s[k])} ${t("g")}</b></p><div class="bar" style="width:${s[k]/mx*100}%"></div>`).join("")}</div><div class="card"><h2 style="margin-bottom:10px">${t("days")}</h2>`;
+    const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-6+i);return d.getTime()});
+    const v=days.map(d=>done.filter(x=>x.cat_at>=d&&x.cat_at<d+864e5).reduce((a,x)=>a+x.g,0)),m2=Math.max(1,...v);
+    h+=days.map((d,i)=>`<p class="mu" style="margin:10px 0 4px">${new Date(d).toLocaleDateString("ru-RU",{day:"2-digit",month:"2-digit"})} · ${fmt(v[i])} ${t("g")}</p><div class="bar" style="width:${v[i]/m2*100}%"></div>`).join("")+"</div>"}
+  if(tab==="rk"){const o={};done.forEach(x=>{const c=(D.pr[x.student]||{}).cls||"?";o[c]=(o[c]||0)+x.g});const r=Object.entries(o).sort((a,b)=>b[1]-a[1]);
+    h=r.length?`<div class="card tw"><table><thead><tr><th>#<th>${t("cls")}<th>${t("wt")}</tr></thead><tbody>${r.map((a,i)=>`<tr><td>${i+1}<td><b>${esc(a[0])}</b><td>${fmt(a[1])} ${t("g")}</tr>`).join("")}</tbody></table></div>`:`<p class="mu">${t("none")}</p>`}
+  if(tab==="rw"){if(d.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+    h=`<div class="card tw"><table><thead><tr><th><th>${t("rname")}<th>${t("ca")}<th>${t("price")}<th>${t("st_")}</tr></thead><tbody>${catalog().map(r=>`<tr><td style="font-size:22px">${esc(r.e)}<td><b>${esc(r.name)}</b><td>${t("c_"+r.c)}<td><input type="number" min="100" max="1000000" step="100" value="${r.p}" data-p="${esc(r.id)}" style="width:120px" aria-label="${t("price")}"><td><button data-a="${esc(r.id)}" class="btn sm ${r.active?"primary":""}">${t(r.active?"active":"off")}</button></tr>`).join("")}</tbody></table></div>`}
+  if(tab==="pur"){const p=D.pu.filter(x=>D.pr[x.uid]).sort((a,b)=>b.at-a.at);const cl=catalog();
+    h=p.length?`<div class="card tw"><table><thead><tr><th>${t("name")}<th>${t("store")}<th>EcoPoints<th>${t("dt")}<th>${t("st_")}</tr></thead><tbody>${p.map(x=>{const r=cl.find(z=>z.id===x.rid);return`<tr><td><b>${esc(D.pr[x.uid].name)}</b><td>${esc(r?r.name:x.rid)}<td>${fmt(x.price)}<td>${dstr(x.at)}<td>${pill("completed")}</tr>`}).join("")}</tbody></table></div>`:`<p class="mu">${t("none")}</p>`}
+  d.classList.toggle("stag",firstPaint);firstPaint=false;d.innerHTML=h;
+  if(tab==="rw"){d.querySelectorAll("[data-p]").forEach(i=>i.onchange=()=>saveReward(i.dataset.p,{price:Math.floor(+i.value)}));d.querySelectorAll("[data-a]").forEach(b=>b.onclick=()=>{const r=catalog().find(z=>z.id===b.dataset.a);saveReward(r.id,{active:!r.active})})}
+}
+function left(x){const s=Math.max(0,Math.floor((x.exp-Date.now())/1000));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0")}
+function pctLeft(x){return Math.max(0,Math.min(100,(x.exp-Date.now())/TTL*100))}
+function tick(){const el=$("cdn");if(!el||!cur)return;const x=txList().find(y=>y.id===cur);if(x&&x.state==="pending"){el.textContent=left(x);const b=$("cdb");if(b)b.style.width=pctLeft(x)+"%"}else paintAdmin()}
+async function mkTx(){
+  const g=Math.floor(+$("wg").value);if(!(g>=1&&g<=100000))return toast(t("badw"),1);const btn=$("mk");btn.disabled=true;
+  try{const {data,error}=await sb.rpc("create_tx",{p_cat:$("ct").value,p_grams:g,p_for:$("fr").value||null});if(error)throw error;cur=data;await loadAll();toast(t("newtx"));paintAdmin()}
+  catch(e){toast(e.message||String(e),1)}btn.disabled=false}
+async function saveReward(id,patch){
+  const r=catalog().find(z=>z.id===id);if(!r)return;
+  if("price" in patch&&(!(patch.price>=100&&patch.price<=1000000)))return toast(t("badp"),1);
+  try{const {error}=await sb.from("rewards").update(patch).eq("id",id);if(error)throw error;await loadAll();toast(t("saved"));paintAdmin()}catch(e){toast(e.message||String(e),1)}}
+async function addReward(){
+  const e=$("re").value.trim()||"🎁",n=$("rn").value.trim(),p=Math.floor(+$("rp").value);
+  if(n.length<2)return toast(t("rname"),1);if(!(p>=100&&p<=1000000))return toast(t("badp"),1);
+  try{const {error}=await sb.from("rewards").insert({id:"c"+Date.now().toString(36),name:n,emoji:e,cat:$("rc").value,price:p,custom:true,active:true});if(error)throw error;$("rn").value="";$("rp").value="";await loadAll();toast(t("saved"));paintAdmin()}catch(err){toast(err.message||String(err),1)}}
+
+/* ---------- УЧЕНИК ---------- */
+const STABS=[["home","home"],["pts","wallet"],["scan","scan"],["store","gift"],["prof","user"]];
+function buildStudent(){
+  $("app").innerHTML=`<main class="s"><div id="pane"></div><div class="sp"></div></main><nav class="tabs-s" aria-label="menu">${STABS.map(([k,i])=>`<button class="${k==="scan"?"fab":""}" data-t="${k}" aria-label="${t(k)}">${k==="scan"?`<span>${I(i,26)}</span>`:I(i,22)}<span class="lb">${t(k)}</span></button>`).join("")}</nav>`;
+  document.querySelectorAll(".tabs-s [data-t]").forEach(b=>b.onclick=()=>openS(b.dataset.t));
+  openS(STABS.some(a=>a[0]===tab)?tab:"home");
+  if(deepCode){const c=deepCode;deepCode=null;openS("scan");setTimeout(()=>lookup(c),0)}
+}
+function openS(k){
+  if(tab==="scan"&&k!=="scan")stopCam();
+  tab=k;document.querySelectorAll(".tabs-s [data-t]").forEach(b=>b.classList.toggle("on",b.dataset.t===k));const p=$("pane");
+  if(k==="scan"){
+    p.innerHTML=`<div class="scanhead"><h2>${t("scanT")}</h2><button class="icb" id="sx" aria-label="${t("closeScan")}">${I("x",20)}</button></div>
+<div class="card"><div id="camwrap" hidden><div class="vwrap"><video id="vd" playsinline muted autoplay></video><div class="frame"><i></i><i></i><i></i><i></i><span class="line"></span></div></div><p class="note" id="cm">${t("frameHint")}</p><button class="btn ghost lg" id="cc">${I("x",18)} ${t("closeCam")}</button></div>
+<p class="mu" style="margin-top:0">${t("scanSub")}</p>
+<div style="display:grid;gap:10px"><button class="btn primary lg" id="oc">${I("camera",22)} ${t("openCam")}</button><label class="btn lg" for="ph" style="cursor:pointer">${I("image",22)} ${t("upQR")}</label><input id="ph" type="file" accept="image/png,image/jpeg,image/*" hidden></div>
+<p class="note" id="cmsg" aria-live="polite"></p><button class="btn lg" id="tr" hidden>${I("camera",20)} ${t("tryAgain")}</button>
+<details class="man"><summary>${t("manual")}</summary><div class="row"><input id="cd" placeholder="${t("code")}" maxlength="12" autocapitalize="characters" aria-label="${t("code")}"><button class="btn" id="ck" style="flex:none">${t("chk")}</button></div></details></div>`;
+    $("sx").onclick=()=>openS("home");$("oc").onclick=startCam;$("tr").onclick=startCam;$("cc").onclick=()=>{stopCam();setMsg("")};$("ck").onclick=()=>handleScanned($("cd").value);
+    $("ph").onchange=async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{const c=await decodeImg(f);c?handleScanned(c):toast(t("noqr"),1)}catch(err){toast(t("noqr"),1)}};
+    pane();firstPaint=false;return;
+  }
+  p.innerHTML='<div id="dyn"></div>';pane();paintStudent();
+}
+function setMsg(m,bad){const c=$("cmsg");if(c){c.textContent=m;c.className="note"+(bad?" bad":"")}const r=$("tr");if(r)r.hidden=!bad}
+function paintStudent(){
+  if(tab==="scan")return;const d=$("dyn");if(!d)return;const m=me();if(!m)return;
+  const list=txList(),lg=ledger(m.sid,list),mine=list.filter(x=>x.state==="completed"&&x.student===m.sid),cl=catalog(),evs=lg.ev.slice().reverse();
+  const evRow=e=>e.k==="earn"?`<div class="item"><span class="ib">${I(CATS[e.x.cat][0],20)}</span><div class="im">${cat(e.x.cat)}<div class="mu">${fmt(e.x.g)} ${t("g")} · ${dstr(e.at)}</div></div><span class="am ok">+${fmt(e.x.pts)}</span></div>`
+    :`<div class="item"><span class="ib">${I("gift",20)}</span><div class="im"><b>${esc((cl.find(z=>z.id===e.p.rid)||{name:e.p.rid}).name)}</b><div class="mu">${dstr(e.at)}</div></div><span class="am">−${fmt(e.p.price)}</span></div>`;
+  const hero=`<section class="herocard"><div class="hc-l">${t("bal")}</div><div class="hc-n"><span data-cnt="${lg.bal}" data-k="bal">${fmt(lg.bal)}</span><small>EP</small></div></section>`;let h="";
+  if(tab==="home"){const s={plastic:0,paper:0,metal:0};mine.forEach(x=>s[x.cat]+=x.g);
+    h=`<section class="herocard"><div class="hc-top"><div><div class="hc-hi">${t("hi")}, ${esc(m.name.split(" ")[0])}</div><div class="hc-cls">${esc(m.cls)}</div></div><span class="avatar">${esc(m.name.trim().charAt(0).toUpperCase())}</span></div><div class="hc-l">${t("bal")}</div><div class="hc-n"><span data-cnt="${lg.bal}" data-k="bal">${fmt(lg.bal)}</span><small>EP</small></div></section>
+<button class="scancta" id="gs"><span class="sc-ic">${I("scan",26)}</span><span><b>${t("scan")}</b><small>${t("scanSub")}</small></span>${I("chev",20)}</button>
+<div class="tiles"><div class="tile"><div class="mu">${t("tot")}</div><div class="big">${fmt(mine.reduce((a,x)=>a+x.g,0))} <small class="mu">${t("g")}</small></div></div><div class="tile"><div class="mu">${t("tt")}</div><div class="big">${mine.length}</div></div></div>
+<div class="card">${Object.keys(s).map(k=>`<div class="catrow">${cat(k)}<b>${fmt(s[k])} ${t("g")}</b></div>`).join("")}</div><h3>${t("recent")}</h3>${evs.slice(0,5).map(evRow).join("")||`<p class="mu">${t("ago")}</p>`}`}
+  if(tab==="pts")h=hero+`<div class="tiles"><div class="tile"><div class="mu">${t("earned")}</div><div class="big ok">${fmt(lg.earned)}</div></div><div class="tile"><div class="mu">${t("spent")}</div><div class="big">${fmt(lg.spent)}</div></div></div><h3>${t("hist")}</h3>${evs.map(evRow).join("")||`<p class="mu">${t("none")}</p>`}`;
+  if(tab==="store")h=hero+`<p class="mu">${t("ban")}</p>`+cl.filter(r=>r.active).map(r=>`<div class="reward"><span class="em">${esc(r.e)}</span><div class="rm"><b>${esc(r.name)}</b><span class="mu">${t("c_"+r.c)}</span><div><b style="color:var(--brand)">${fmt(r.p)} EP</b></div></div><button class="btn primary" data-r="${esc(r.id)}" ${lg.bal<r.p?"disabled":""}>${t("red")}</button></div>`).join("");
+  if(tab==="prof")h=`<div class="card"><div style="display:flex;gap:14px;align-items:center;margin-bottom:8px"><span class="avatar" style="background:var(--brand-l);color:var(--brand);width:56px;height:56px;font-size:22px">${esc(m.name.trim().charAt(0).toUpperCase())}</span><div><h2>${esc(m.name)}</h2><div class="mu">${esc(m.cls)}</div></div></div>
+<div class="kv"><span>${t("cls")}</span><b>${esc(m.cls)}</b></div><div class="kv"><span>${t("email")}</span><b style="overflow-wrap:anywhere;text-align:right">${esc(session.user.email||"")}</b></div><div class="kv"><span>${t("regd")}</span><b>${m.at?dstr(m.at):"—"}</b></div>
+<div class="kv"><span>${t("lng")}</span><div class="seg" id="pseg"><button data-l="ru">RU</button><button data-l="kk">ҚАЗ</button><button data-l="en">EN</button></div></div></div>
+<p class="note">${t("sessNote")}</p><div style="display:grid;gap:10px"><button class="btn danger lg" id="lo">${I("logout",20)} ${t("logout")}</button></div>`;
+  d.classList.toggle("stag",firstPaint);firstPaint=false;d.innerHTML=h;runCounts(d);
+  if(tab==="home")$("gs").onclick=()=>openS("scan");
+  if(tab==="prof"){d.querySelectorAll("#pseg [data-l]").forEach(b=>{b.classList.toggle("on",b.dataset.l===lang);b.onclick=()=>setLang(b.dataset.l)});$("lo").onclick=logout}
+  if(tab==="store")d.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>askBuy(b.dataset.r));
+}
+function askBuy(id){
+  const r=catalog().find(z=>z.id===id&&z.active),m=me();if(!r||!m)return;const b=ledger(m.sid).bal;if(b<r.p)return toast(t("no"),1);
+  showModal(`<h2>${t("conf2")}</h2><div class="reward" style="box-shadow:none;margin:12px 0"><span class="em">${esc(r.e)}</span><div class="rm"><b>${esc(r.name)}</b><b style="color:var(--brand)">${fmt(r.p)} EP</b></div></div><p class="mu">${t("after")}: <b>${fmt(b-r.p)}</b></p><div class="acts"><button class="btn primary lg" data-y="${esc(r.id)}">${t("red")}</button><button class="btn ghost" id="bcx">${t("cancel")}</button></div>`);
+  $("bcx").onclick=()=>closeModal();$("modal").querySelector("[data-y]").onclick=e=>buy(id,e.target);
+}
+async function buy(id,btn){
+  if(busyB)return;busyB=true;btn.disabled=true;
+  try{const {data,error}=await sb.rpc("buy_reward",{p_reward:id});if(error)throw error;closeModal(true);
+    if(data.ok){await loadAll();toast(t("okr"))}else toast(t(data.error==="no"?"no":"bad"),1)}
+  catch(e){toast(t("netErr"),1);btn.disabled=false}busyB=false;paintStudent()}
+async function decodeImg(file){
+  const bm=await createImageBitmap(file);
+  try{if(window.BarcodeDetector){const r=await new BarcodeDetector({formats:["qr_code"]}).detect(bm);if(r[0])return r[0].rawValue}}catch(e){}
+  for(const lim of [1280,640,2000]){const sc=Math.min(1,lim/Math.max(bm.width,bm.height));const cv=document.createElement("canvas");cv.width=Math.max(1,Math.round(bm.width*sc));cv.height=Math.max(1,Math.round(bm.height*sc));
+    const cx=cv.getContext("2d",{willReadFrequently:true});cx.drawImage(bm,0,0,cv.width,cv.height);
+    if(window.jsQR){const im=cx.getImageData(0,0,cv.width,cv.height);const r=jsQR(im.data,im.width,im.height,{inversionAttempts:"attemptBoth"});if(r)return r.data}}
+  return null}
+async function startCam(){
+  const sm=Symbol();stopCam();scanTok=sm;setMsg(t("camOpening"));
+  const fail=k=>{if(scanTok===sm)stopCam();scanTok=null;setMsg(t(k),1)};
+  if(window.isSecureContext===false)return fail("needHttps");
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)return fail("camUnavail");
+  try{
+    const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:"environment"},width:{ideal:1280},height:{ideal:720}},audio:false});
+    if(scanTok!==sm){s.getTracks().forEach(x=>x.stop());return}
+    const v=$("vd");if(!v){s.getTracks().forEach(x=>x.stop());return}
+    stream=s;v.srcObject=s;$("camwrap").hidden=false;$("oc").hidden=true;setMsg("");try{await v.play()}catch(e){}
+    const bd=window.BarcodeDetector?new BarcodeDetector({formats:["qr_code"]}):null;let cv=null,cx=null;const t0=Date.now();let hinted=false;
+    const step=async()=>{if(scanTok!==sm||!stream)return;let c=null;
+      try{if(bd){const r=await bd.detect(v);if(r&&r[0])c=r[0].rawValue}
+        else if(window.jsQR&&v.videoWidth){cv=cv||document.createElement("canvas");const sc=Math.min(1,640/v.videoWidth);cv.width=Math.round(v.videoWidth*sc);cv.height=Math.round(v.videoHeight*sc);cx=cx||cv.getContext("2d",{willReadFrequently:true});cx.drawImage(v,0,0,cv.width,cv.height);const im=cx.getImageData(0,0,cv.width,cv.height);const r=jsQR(im.data,im.width,im.height,{inversionAttempts:"dontInvert"});if(r)c=r.data}}catch(e){}
+      if(scanTok!==sm)return;
+      if(c){stopCam();return handleScanned(c)}
+      if(!hinted&&Date.now()-t0>15000){hinted=true;const m=$("cm");if(m)m.textContent=t("hold")}
+      setTimeout(step,160)};
+    step();
+  }catch(e){const n=e&&e.name;fail(n==="NotAllowedError"||n==="SecurityError"||n==="PermissionDeniedError"?(window.isSecureContext===false?"needHttps":"camDenied"):n==="NotFoundError"||n==="OverconstrainedError"||n==="DevicesNotFoundError"?"camNone":n==="NotReadableError"||n==="TrackStartError"?"camBusy":"camUnavail")}
+}
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopCam()});
+function handleScanned(text){const c=extractCode(text);if(!c)return toast(t("bad"),1);return lookup(c)}
+const ERRK={missing:"bad",used:"used",expired:"old",other:"other"};
+async function lookup(code){
+  const m=me();if(!m)return;
+  try{const {data:x,error}=await sb.rpc("lookup_tx",{p_code:code});if(error)throw error;
+    if(x.state!=="ok")return toast(t(ERRK[x.state]||"bad"),1);
+    stopCam();
+    showModal(`<h2>${t("confT")}</h2><div style="margin:10px 0">${cat(x.cat)}</div><div class="mu">${t("wt")}: <b>${fmt(x.grams)} ${t("g")}</b></div><div class="mu" style="margin-top:8px">${t("amt")}</div><div class="big">+${fmt(x.points)} EP</div><p class="mu">${t("st_")}: ${pill("pending")}</p><div class="acts"><button class="btn primary lg" id="cf">${I("check",20)} ${t("conf")}</button><button class="btn ghost" id="cx">${t("cancel")}</button></div>`);
+    $("cx").onclick=()=>closeModal();$("cf").onclick=e=>confirmTx(code,e.target);
+  }catch(e){toast(t("netErr"),1)}}
+async function confirmTx(code,btn){
+  if(!me()||busyC)return;busyC=true;btn.disabled=true;
+  try{const {data:x,error}=await sb.rpc("confirm_tx",{p_code:code});if(error)throw error;
+    if(!x.ok){closeModal();toast(t(ERRK[x.error]||"bad"),1);return}
+    await loadAll().catch(()=>{});
+    showModal(`<div style="text-align:center"><div class="okmark"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg></div><h2>${t("okp")}</h2><div class="big">+<span data-cnt="${x.points}" data-k="gain">${fmt(x.points)}</span></div><p class="mu">${cat(x.cat)} · ${fmt(x.grams)} ${t("g")}</p></div><div class="acts"><button class="btn primary lg" id="bk">${t("tomain")}</button></div>`);
+    $("bk").onclick=()=>{closeModal(true);openS("home")};
+  }catch(e){toast(t("netErr"),1);btn.disabled=false}finally{busyC=false}}
+
+/* ---------- старт ---------- */
+function hashCode(){const m=(location.hash||"").match(/^#tx-([A-Za-z0-9]{4,12})$/i);return m?m[1].toUpperCase():null}
+async function init(){
+  $("lmark").innerHTML=I("leaf",20);
+  document.querySelectorAll("#lg [data-l]").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+  $("sw").onclick=()=>session?logout():(role=null,route());
+  const dc=hashCode();if(dc){deepCode=dc;role="student"}
+  if(!CONFIGURED){route();return}
+  sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
+  sb.auth.onAuthStateChange(ev=>{if(ev==="SIGNED_OUT"&&session){session=null;prof=null;role=null;route()}});
+  route();await boot();
+  window.addEventListener("hashchange",()=>{const c=hashCode();if(!c)return;deepCode=c;if(viewKind==="student"){const x=deepCode;deepCode=null;openS("scan");lookup(x)}else if(!session){role="student";route()}});
+}
+init();
+</script></body></html>
