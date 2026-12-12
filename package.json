@@ -7,7 +7,8 @@
     "test:artifact": "node tests/artifact-ui.test.js",
     "test:sql": "node tests/supabase-sql.test.js",
     "test:supabase-ui": "node tests/supabase-ui.test.js",
-    "test": "npm run test:artifact && npm run test:sql && npm run test:supabase-ui"
+    "test": "npm run test:artifact && npm run test:sql && npm run test:supabase-ui && npm run test:machine-sql",
+    "test:machine-sql": "node tests/machine-sql.test.js"
   },
   "devDependencies": {
     "@electric-sql/pglite": "^0.6.1",

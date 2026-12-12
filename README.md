@@ -7,6 +7,27 @@ The interface is available in **English, Русский and Қазақша**.
 
 > This repository contains **two versions** of the same application. Please read "Which version runs where" before trying to run anything.
 
+## Online version: 3D machine + student app (GitHub Pages + Supabase)
+
+The `docs/` folder is the published site (GitHub Pages, HTTPS):
+
+| Page | What it is |
+|---|---|
+| `docs/index.html` | **Green Way Student**: the Supabase version of the app, connected to the project `green-way` (`https://eoyauozzqfcuwfkpmlnd.supabase.co`, public anon key) |
+| `docs/machine.html` | **Green Way 3D Machine**: the 3D simulator (source in `machine-3d/`) |
+
+How a transaction works:
+1. The machine operator presses **Connect** on the 3D machine and signs in with an **administrator** account of the student app (the password is typed on screen and never stored in code).
+2. After recognition and weighing the machine calls the server function `create_machine_tx` (`supabase-version/supabase/machine.sql`). The server rounds the weight, computes the EcoPoints (1 g = 100), sets a 10-minute expiry and returns a one-time code.
+3. The machine screen shows a QR code containing `https://<site>/#tx-CODE`. The phone camera (or the app's scanner, or manual entry) opens the student app with that code.
+4. The student sees the machine, item, category, weight and points and presses **Confirm**. `confirm_tx` credits the points atomically and only once.
+5. The machine polls the transaction and shows "Points received in the app!".
+Without a connection the machine falls back to printing a paper talon.
+
+Setup that was done: `schema.sql` + `machine.sql` were applied to the Supabase project. Still needed in the Supabase dashboard: Authentication → Sign In / Providers → Email → turn **Confirm email** off (or configure SMTP), and set Authentication → URL Configuration → Site URL to the GitHub Pages address.
+
+Tests: `npm test` also runs `tests/machine-sql.test.js` (15 checks: only an administrator can create machine transactions, server-side points and expiry, single use, item/machine shown to the student). The full two-device flow (machine on a PC, student on a separate phone-sized browser, QR decoded with jsQR, confirm, repeat and expiry rejected, offline fallback) was run against a local database built from the same SQL. It has **not yet been checked on a real phone with the live project**.
+
 ## Which version runs where
 
 | | `artifact-version/` | `supabase-version/` |

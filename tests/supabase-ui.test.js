@@ -3,7 +3,8 @@ const extractScript=f=>{const h=fs0.readFileSync(f,"utf8");return h.slice(h.last
 const ART=path0.join(__dirname,"..","artifact-version","index.html"),SUP=path0.join(__dirname,"..","supabase-version","index.html"),SQL=path0.join(__dirname,"..","supabase-version","supabase","schema.sql");
 const {JSDOM}=require("jsdom"),vm=require("vm"),fs=require("fs"),qrcode=require("qrcode-generator"),{PGlite}=require("@electric-sql/pglite");
 const html=fs.readFileSync(SUP,"utf8").replace(/<script src=[^>]*><\/script>/g,"").replace(/<script>[\s\S]*<\/script>/,"");
-const appRaw=extractScript(SUP);
+// the app now ships configured; the tests start from the unconfigured form and point it at the test database
+const appRaw=extractScript(SUP).replace(/const SB_URL="[^"]*";/,'const SB_URL="https://YOUR-PROJECT.supabase.co";').replace(/const SB_KEY="[^"]*";/,'const SB_KEY="YOUR-ANON-KEY";');
 const app=appRaw.replace("https://YOUR-PROJECT.supabase.co","https://real.test").replace("YOUR-ANON-KEY","key123");
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let db,busy=Promise.resolve();const bus=[];
